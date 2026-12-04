@@ -21,7 +21,7 @@
    ORDER  promesa → cómo trabajamos → demo de PepBOT → qué hace → cómo está hecho → contacto */
 :root{color-scheme:light;--bg:#ffffff;--ink:#111113;--muted:#5c5c63;--rojo:#d71f26;--rojo-claro:#ff4a50;--soft:#f4f4f5;--line:#e6e6e8;
   --negro:#0b0b0c;--negro-2:#17171a;--negro-3:#26262b;--claro:#f5f5f5;--gris:#a3a3a8;
-  --frame:#1c1c1f;--chat:#f0f0f2;--bot:#ffffff;--yo:#fde8e7}
+  --frame:#1c1c1f;--chat:#efeae2;--bot:#ffffff;--yo:#d9fdd3;--wa-verde:#00a884;--wa-azul:#027eb5;--wa-gris:#667781;--wa-tilde:#53bdeb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 html,body{margin:0}
@@ -51,6 +51,17 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
 .pasos p,.grid p{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .grid>div{background:var(--soft);border-radius:16px;padding:22px}
+.abre{align-items:start}
+.pista{color:var(--muted);margin:-12px 0 20px}
+.abre details{background:var(--soft);border-radius:16px}
+.abre summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border-radius:16px}
+.abre summary::-webkit-details-marker{display:none}
+.abre summary h3{margin:0}
+.abre summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;line-height:1}
+.abre details[open] summary::after{content:"−"}
+.abre summary:hover{background:#ececee}
+.abre summary:focus-visible{outline:3px solid var(--rojo-claro);outline-offset:2px}
+.abre details p{padding:0 22px 20px}
 .grid.tec>div{background:none;border-top:3px solid var(--rojo);border-radius:0;padding:18px 0 0}
 
 /* la franja negra de la demo */
@@ -88,34 +99,40 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
 .arranque:hover .bola{transform:scale(1.06)}
 .arranque[hidden]{display:none}
 .sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font:600 13px Figtree,sans-serif}
-.hd{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:var(--bot);border-bottom:1px solid var(--line)}
-.av{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 14px Figtree,sans-serif;flex:none}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 14px 10px 8px;background:var(--bot);border-bottom:1px solid var(--line)}
+.atras{font-size:20px;line-height:1;color:#3b4a54;padding:0 2px}
+.av{width:38px;height:38px;border-radius:50%;background:#dfe5e7;color:#54656f;color:#fff;display:grid;place-items:center;font:800 14px Figtree,sans-serif;flex:none}
 .hd b{display:block;font-size:15px;line-height:1.2}
 .hd small{font-size:13px;color:var(--muted)}
 .chat{flex:1;overflow-y:auto;padding:12px 10px 16px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
 .chat::-webkit-scrollbar{display:none}
-.m{max-width:86%;padding:8px 10px 6px;border-radius:14px;font-size:14px;line-height:1.4;background:var(--bot);align-self:flex-start;border-top-left-radius:4px;animation:sube .28s ease-out}
-.m.yo{align-self:flex-end;background:var(--yo);border-radius:14px;border-top-right-radius:4px}
-.m .h{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:2px}
-.btns{display:grid;gap:1px;margin:8px -10px -6px;border-top:1px solid var(--line)}
-.btns span{display:block;text-align:center;padding:9px 6px;font-weight:600;color:var(--rojo);font-size:14px}
+.m{max-width:86%;padding:6px 8px 4px;border-radius:8px;font-size:14px;line-height:1.4;color:#111b21;background:var(--bot);align-self:flex-start;border-top-left-radius:0;box-shadow:0 1px .5px rgb(11 20 26/.13);animation:sube .28s ease-out}
+.m.yo{align-self:flex-end;background:var(--yo);border-radius:8px;border-top-right-radius:0}
+.m .h{display:block;text-align:right;font-size:11px;color:var(--wa-gris);margin-top:2px}
+.m .tk{font-style:normal;color:var(--wa-tilde);letter-spacing:-3px;margin-left:3px;padding-right:3px}
+.btns{display:grid;gap:1px;margin:8px -8px -4px;border-top:1px solid var(--line)}
+.btns span{display:block;text-align:center;padding:9px 6px;font-weight:500;color:var(--wa-azul);font-size:14px}
 .btns span+span{border-top:1px solid var(--line)}
-.btns span.toque{background:color-mix(in srgb,var(--rojo) 14%,transparent)}
-.sys{align-self:center;font-size:12px;background:var(--bot);color:var(--muted);padding:4px 10px;border-radius:8px}
+.btns span.toque{background:rgb(11 20 26/.08)}
+.sys{align-self:center;font-size:12px;background:var(--bot);color:#54656f;padding:4px 10px;border-radius:8px;box-shadow:0 1px .5px rgb(11 20 26/.13)}
 .esc{display:flex;gap:4px;padding:12px 14px}
 .esc i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:pun 1s infinite}
 .esc i:nth-child(2){animation-delay:.15s}.esc i:nth-child(3){animation-delay:.3s}
 .audio{display:flex;align-items:center;gap:8px;min-width:200px}
-.audio .play{width:0;height:0;border-left:12px solid var(--rojo);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.audio .play{width:0;height:0;border-left:12px solid var(--wa-gris);border-top:8px solid transparent;border-bottom:8px solid transparent}
 .audio .onda{flex:1;height:18px;background:repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 5px);opacity:.7;border-radius:2px}
+.barra{display:flex;align-items:center;gap:6px;padding:6px 8px 10px}
+.campo{flex:1;background:#fff;border-radius:22px;padding:10px 16px;color:var(--wa-gris);font-size:15px}
+.mic{width:44px;height:44px;border-radius:50%;background:var(--wa-verde);display:grid;place-items:center;flex:none}
+.scr.modo-cal .barra{display:none}
 .hoja{position:absolute;inset:auto 0 0 0;background:var(--bot);border-radius:20px 20px 0 0;padding:14px 16px 18px;transform:translateY(105%);transition:transform .3s ease-out;box-shadow:0 -1px 0 var(--line)}
 .hoja.ab{transform:none}
 .hoja b{display:block;text-align:center;margin-bottom:8px}
 .fila{display:flex;justify-content:space-between;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line);font-size:14px}
 .fila small{display:block;color:var(--muted);font-size:12px}
 .fila .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex:none;align-self:center}
-.fila.toque{background:color-mix(in srgb,var(--rojo) 12%,transparent)}
-.fila.toque .rd{border-color:var(--rojo);background:radial-gradient(var(--rojo) 45%,transparent 50%)}
+.fila.toque{background:rgb(11 20 26/.05)}
+.fila.toque .rd{border-color:var(--wa-verde);background:radial-gradient(var(--wa-verde) 45%,transparent 50%)}
 .cal{flex:1;overflow:hidden;padding:10px 12px;background:var(--bot)}
 .dia{font-weight:800;font-size:17px;margin:2px 0 10px}
 .grilla{position:relative;height:430px;margin-left:44px;border-left:1px solid var(--line)}
@@ -196,8 +213,9 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
     <div class="phone" aria-label="Demostración de la conversación">
       <div class="scr" id="scr">
         <div class="sb"><span id="hora">23:47</span><span>●●● 4G</span></div>
-        <div class="hd"><div class="av" id="av">CD</div><div><b id="hdn">Consultorio Demo</b><small id="hds">Cuenta de empresa</small></div></div>
+        <div class="hd"><span class="atras" aria-hidden="true">←</span><div class="av" id="av">CD</div><div><b id="hdn">Consultorio Demo</b><small id="hds">Cuenta de empresa</small></div></div>
         <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="barra" aria-hidden="true"><span class="campo">Mensaje</span><span class="mic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></span></div>
         <div class="hoja" id="hoja"></div>
         <button class="arranque" id="arranque" type="button"><span class="bola"><i></i></span>Ver la demo<small>Mirá cómo atiende PepBOT, paso a paso</small></button>
       </div>
@@ -210,13 +228,14 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
   <div class="ancho">
     <p class="tag">Qué hace</p>
     <h2>Todo lo que PepBOT hace por vos</h2>
-    <div class="grid">
-      <div><h3>Responde al instante</h3><p>A cualquier hora, con un menú simple: sacar turno, información de la consulta o hablar con el profesional.</p></div>
-      <div><h3>Agenda solo</h3><p>Mira los horarios libres en el Google Calendar del consultorio, crea el turno y se lo confirma al paciente con la dirección.</p></div>
-      <div><h3>Recuerda el turno</h3><p>El día anterior le escribe al paciente. El que viene no toca nada; el que no puede, cambia de día o cancela con un botón y el lugar queda libre.</p></div>
-      <div><h3>Nunca queda callado</h3><p>Lo que no sabe responder lo deriva al profesional, y si alguien escribe que tiene dolor le pasa su contacto directo.</p></div>
-      <div><h3>El calendario manda</h3><p>Si el profesional borra o mueve un turno en su calendario, PepBOT se entera. No hay que avisarle nada.</p></div>
-      <div><h3>Resumen semanal</h3><p>Cada viernes a las 20 el profesional recibe cuántos turnos se sacaron, cuántos se liberaron y quién escribió. El detalle queda en una planilla.</p></div>
+    <p class="pista">Tocá cada una para ver el detalle.</p>
+    <div class="grid abre">
+      <details><summary><h3>Responde al instante</h3></summary><p>A cualquier hora, con un menú simple: sacar turno, información de la consulta o hablar con el profesional.</p></details>
+      <details><summary><h3>Agenda solo</h3></summary><p>Mira los horarios libres en el Google Calendar del consultorio, crea el turno y se lo confirma al paciente con la dirección.</p></details>
+      <details><summary><h3>Recuerda el turno</h3></summary><p>El día anterior le escribe al paciente. El que viene no toca nada; el que no puede, cambia de día o cancela con un botón y el lugar queda libre.</p></details>
+      <details><summary><h3>Nunca queda callado</h3></summary><p>Lo que no sabe responder lo deriva al profesional, y si alguien escribe que tiene dolor le pasa su contacto directo.</p></details>
+      <details><summary><h3>El calendario manda</h3></summary><p>Si el profesional borra o mueve un turno en su calendario, PepBOT se entera. No hay que avisarle nada.</p></details>
+      <details><summary><h3>Resumen semanal</h3></summary><p>Cada viernes a las 20 el profesional recibe cuántos turnos se sacaron, cuántos se liberaron y quién escribió. El detalle queda en una planilla.</p></details>
     </div>
   </div>
 </section>
@@ -305,7 +324,7 @@ function bajar() { chat.scrollTop = chat.scrollHeight; }
 function burbuja(html, yo) {
   const d = document.createElement('div');
   d.className = 'm' + (yo ? ' yo' : '');
-  d.innerHTML = html + '<span class="h">' + esc($('hora').textContent) + (yo ? ' ✓✓' : '') + '</span>';
+  d.innerHTML = html + '<span class="h">' + esc($('hora').textContent) + (yo ? '<i class="tk">✓✓</i>' : '') + '</span>';
   chat.appendChild(d); bajar(); return d;
 }
 function marcarCaps(k, n) {
@@ -387,6 +406,7 @@ async function reproducir(desde) {
     $('hdn').textContent = s.hd.n; $('hds').textContent = s.hd.s; $('av').textContent = s.hd.av;
     $('ley').innerHTML = '<b>' + esc(s.t) + '</b>' + esc(s.c);
     hoja.classList.remove('ab');
+    scr.classList.toggle('modo-cal', !!s.cal);
     if (s.cal) calendario();
     else if (!s.keep) chat.innerHTML = '';
     else if (i === desde) { chat.innerHTML = ''; await prefijo(i, tok); if (tok !== corrida) return; }
