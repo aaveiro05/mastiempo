@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atendé · Asistente de turnos por WhatsApp</title>
-<meta name="description" content="Un asistente de WhatsApp que contesta a cualquier hora, agenda los turnos solo en Google Calendar y le recuerda el turno al cliente el día anterior.">
-<meta property="og:title" content="Atendé · Asistente de turnos por WhatsApp">
+<title>PepBOT · Asistente de turnos por WhatsApp | MásTIempo</title>
+<meta name="description" content="PepBOT es un asistente de WhatsApp que contesta a cualquier hora, agenda los turnos solo en Google Calendar y le recuerda el turno al cliente el día anterior.">
+<meta property="og:title" content="PepBOT · Asistente de turnos por WhatsApp">
+<meta property="og:site_name" content="MásTIempo">
 <meta property="og:description" content="Contesta a cualquier hora, agenda los turnos solo y los recuerda el día anterior. Mirá la demo.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
@@ -105,16 +106,18 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:20px}
 @keyframes sube{from{opacity:0;transform:translateY(8px)}}
 @keyframes pun{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.m,.ev.nuevo,.esc i{animation:none}.hoja{transition:none}}
-@media (max-width:900px){.first{grid-template-columns:minmax(0,1fr);min-height:0}.der{order:2}.izq{display:contents}.izq>*{padding-inline:max(5vw,16px)}.izq>h1{padding-top:32px;order:0}.izq>.lead{order:1}.izq>.nota{order:1}.der{order:3}.izq>.ctls{order:4;padding-top:16px}.izq>.caps{order:5;padding-bottom:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.marca{margin:0 0 10px;font-weight:800;font-size:18px;letter-spacing:.02em;color:var(--accent)}
+@media (max-width:900px){.first{grid-template-columns:minmax(0,1fr);min-height:0}.der{order:2}.izq{display:contents}.izq>*{padding-inline:max(5vw,16px)}.izq>.marca{padding-top:32px}.izq>.lead{order:1}.izq>.nota{order:1}.der{order:3}.izq>.ctls{order:4;padding-top:16px}.izq>.caps{order:5;padding-bottom:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.marca{margin:0 0 -8px;font-weight:800;font-size:18px;letter-spacing:.02em;color:var(--accent)}
+.sub{margin:-10px 0 0;font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.2}
 @media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.scr{height:560px}.grilla{height:360px}}
 </style>
 </head>
 <body>
 <section class="first">
   <div class="izq">
-    <p class="marca">Atendé</p>
-    <h1>Asistente de turnos por WhatsApp</h1>
+    <p class="marca">MásTIempo</p>
+    <h1>PepBOT</h1>
+    <p class="sub">Tu asistente de turnos por WhatsApp</p>
     <p class="lead">Contesta las consultas a cualquier hora, agenda los turnos solo en Google Calendar, le recuerda el turno al paciente el día anterior y le avisa al profesional lo importante.</p>
     <p class="nota">Demostración con un consultorio de ejemplo: la conversación, los nombres y los números son ficticios.</p>
     <div class="ctls">
@@ -137,13 +140,13 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:20px}
 </section>
 
 <section class="band">
-  <h2>Qué hace el asistente</h2>
+  <h2>Qué hace PepBOT</h2>
   <div class="grid">
     <div><h3>Responde al instante</h3><p>A cualquier hora, con un menú simple: sacar turno, información de la consulta o hablar con el profesional.</p></div>
     <div><h3>Agenda solo</h3><p>Mira los horarios libres en el Google Calendar del consultorio, crea el turno y se lo confirma al paciente con la dirección.</p></div>
     <div><h3>Recuerda el turno</h3><p>El día anterior le escribe al paciente. El que viene no toca nada; el que no puede, cambia de día o cancela con un botón y el lugar queda libre.</p></div>
     <div><h3>Nunca queda callado</h3><p>Lo que no sabe responder lo deriva al profesional, y si alguien escribe que tiene dolor le pasa su contacto directo.</p></div>
-    <div><h3>El calendario manda</h3><p>Si el profesional borra o mueve un turno en su calendario, el asistente se entera. No hay que avisarle nada.</p></div>
+    <div><h3>El calendario manda</h3><p>Si el profesional borra o mueve un turno en su calendario, PepBOT se entera. No hay que avisarle nada.</p></div>
     <div><h3>Resumen semanal</h3><p>Cada viernes a las 20 el profesional recibe cuántos turnos se sacaron, cuántos se liberaron y quién escribió. El detalle queda en una planilla.</p></div>
   </div>
 </section>
@@ -162,7 +165,7 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:20px}
   <a class="ctl" href="https://wa.me/5493705049495">Escribir por WhatsApp</a>
   <p class="tel">+54 9 370 504-9495</p>
 </section>
-<p class="band pie">Demostración. Las conversaciones de esta página son un ejemplo armado para mostrar el funcionamiento.</p>
+<p class="band pie"><b>MásTIempo</b> · Vos atendé tu negocio, yo me encargo del resto.<br>Demostración. Las conversaciones de esta página son un ejemplo armado para mostrar el funcionamiento.</p>
 
 <script>
 {
