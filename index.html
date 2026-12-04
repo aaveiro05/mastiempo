@@ -10,6 +10,12 @@
 <meta property="og:description" content="PepBOT contesta a cualquier hora, agenda los turnos solo y los recuerda el día anterior. Mirá la demo.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://aaveiro05.github.io/mastiempo/">
+<meta property="og:image" content="https://aaveiro05.github.io/mastiempo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MásTIempo: Vos atendé tu negocio, yo me encargo del resto. PepBOT, asistente de turnos por WhatsApp.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +71,9 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
 .abre summary:hover{background:#ececee}
 .abre summary:focus-visible{outline:3px solid var(--rojo-claro);outline-offset:2px}
 .abre details p{padding:0 22px 20px}
+.dolor{background:var(--soft)}
+.remate{font-size:clamp(18px,1.8vw,22px);margin:36px 0 0;max-width:40em}
+.remate b{color:var(--rojo)}
 .grid.tec>div{background:none;border-top:3px solid var(--rojo);border-radius:0;padding:18px 0 0}
 
 /* la franja negra de la demo */
@@ -186,7 +195,20 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
   </div>
 </section>
 
-<section class="band" id="como" style="padding-top:0">
+<section class="band dolor" id="problema">
+  <div class="ancho">
+    <p class="tag">¿Te pasa esto?</p>
+    <h2>WhatsApp te come el día</h2>
+    <div class="grid tec">
+      <div><h3>Te escriben a cualquier hora</h3><p>A las once de la noche, un domingo, en medio de una consulta. Si no contestás rápido, esa persona le escribe a otro.</p></div>
+      <div><h3>Contestás siempre lo mismo</h3><p>¿Atienden mañana? ¿Cuánto sale? ¿Dónde quedan? Las mismas preguntas, todos los días, una por una.</p></div>
+      <div><h3>Turnos que se pierden</h3><p>Gente que saca turno y se olvida, o avisa a último momento, y ese horario queda vacío.</p></div>
+    </div>
+    <p class="remate">Cada mensaje que contestás vos es tiempo que no le dedicás a tu trabajo. <b>Para eso está PepBOT.</b></p>
+  </div>
+</section>
+
+<section class="band" id="como">
   <div class="ancho">
     <p class="tag">Cómo trabajamos</p>
     <h2>Vos no tocás nada</h2>
@@ -222,7 +244,7 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
         <button class="arranque" id="arranque" type="button"><span class="bola"><i></i></span>Ver la demo<small>Mirá cómo atiende PepBOT, paso a paso</small></button>
       </div>
     </div>
-    <p class="leyenda" id="ley"><b>Una conversación de verdad</b>Tocá ▶ cuando quieras. La podés pausar o saltar a cualquier parte.</p>
+    <p class="leyenda" id="ley"><b>Así conversa PepBOT</b>Tocá ▶ cuando quieras. La podés pausar o saltar a cualquier parte.</p>
   </div>
 </section>
 
@@ -237,7 +259,7 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
       <details><summary><h3>Recuerda el turno</h3></summary><p>El día anterior le escribe al paciente. El que viene no toca nada; el que no puede, cambia de día o cancela con un botón y el lugar queda libre.</p></details>
       <details><summary><h3>Nunca queda callado</h3></summary><p>Lo que no sabe responder lo deriva al profesional, y si alguien escribe que tiene dolor le pasa su contacto directo.</p></details>
       <details><summary><h3>El calendario manda</h3></summary><p>Si el profesional borra o mueve un turno en su calendario, PepBOT se entera. No hay que avisarle nada.</p></details>
-      <details><summary><h3>Resumen semanal</h3></summary><p>Cada viernes a las 20 el profesional recibe cuántos turnos se sacaron, cuántos se liberaron y quién escribió. El detalle queda en una planilla.</p></details>
+      <details><summary><h3>Resumen semanal</h3></summary><p>Cada viernes a las 20 el profesional recibe cuántos turnos se sacaron, cuántos se liberaron, cuántas personas escribieron y qué pedidos le quedan para coordinar. El detalle queda en una planilla.</p></details>
     </div>
   </div>
 </section>
