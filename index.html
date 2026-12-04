@@ -40,8 +40,9 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:36em;margin:22px 0 30px}
 .acc{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font:600 16px Figtree,sans-serif;text-decoration:none;border:2px solid transparent}
-.btn.rojo{background:var(--rojo);color:#fff}
-.btn.rojo:hover{background:#b8191f}
+.btn.wa{background:var(--negro);color:#fff}
+.btn.wa span{color:var(--rojo-claro)}
+.btn.wa:hover{background:var(--negro-3)}
 .btn.borde{border-color:var(--line);color:var(--ink)}
 .btn.borde:hover{border-color:var(--ink)}
 .btn:focus-visible,.cap:focus-visible,.ctl:focus-visible,.arranque:focus-visible{outline:3px solid var(--rojo-claro);outline-offset:2px}
@@ -143,16 +144,16 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
 .ev.bl{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px);border-left-color:var(--ink)}
 .ev.nuevo{background:color-mix(in srgb,var(--rojo) 14%,var(--bot));border-left-color:var(--rojo);animation:sube .4s ease-out}
 
-/* el contacto, en rojo */
-.cta{background:var(--rojo);color:#fff;text-align:center}
+/* el contacto, en la franja oscura del final */
+.cta{background:var(--negro);color:var(--claro);text-align:center}
 .cta h2{margin-bottom:10px}
-.cta p{margin:0 auto 26px;max-width:32em;font-size:18px}
-.cta .btn{background:var(--negro);color:#fff}
-.cta .btn:hover{background:#000}
-.cta .tel{margin:14px auto 0;font-weight:600;white-space:nowrap}
-.pie{font-size:13px;color:var(--muted);padding:24px max(5vw,16px);margin:0;text-align:center}
-.pie b{color:var(--ink)}
-.pie b span{color:var(--rojo)}
+.cta p{margin:0 auto 26px;max-width:32em;font-size:18px;color:var(--gris)}
+.cta .btn{border-color:var(--negro-3)}
+.cta .btn:hover{border-color:var(--rojo-claro);background:var(--negro)}
+.cta .tel{color:var(--claro);margin:14px auto 0;font-weight:600;white-space:nowrap}
+.pie{font-size:13px;color:var(--gris);background:var(--negro);border-top:1px solid var(--negro-3);padding:24px max(5vw,16px);margin:0;text-align:center}
+.pie b{color:var(--claro)}
+.pie b span{color:var(--rojo-claro)}
 
 @keyframes sube{from{opacity:0;transform:translateY(8px)}}
 @keyframes pun{50%{opacity:.25}}
@@ -178,7 +179,7 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
     <h1>Vos atendé tu negocio.<br><em>Yo me encargo del resto.</em></h1>
     <p class="lead">Automatizo la atención por WhatsApp de tu negocio: turnos, consultas y recordatorios, sin que tengas que aprender nada nuevo.</p>
     <div class="acc">
-      <a class="btn rojo" href="https://wa.me/5493705049495">Escribime por WhatsApp</a>
+      <a class="btn wa" href="https://wa.me/5493705049495">Escribime por <span>WhatsApp</span></a>
       <a class="btn borde" href="#demo">Ver la demo ↓</a>
     </div>
   </div>
@@ -254,7 +255,7 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
 <section class="band cta" id="contacto">
   <h2>¿Te imaginás algo así en tu negocio?</h2>
   <p>Escribime por WhatsApp, contame a qué te dedicás y lo pensamos juntos.</p>
-  <a class="btn" href="https://wa.me/5493705049495">Escribir por WhatsApp</a>
+  <a class="btn wa" href="https://wa.me/5493705049495">Escribir por <span>WhatsApp</span></a>
   <p class="tel">+54 9 370 504-9495</p>
 </section>
 <p class="pie"><b>Más<span>TI</span>empo</b> · Vos atendé tu negocio, yo me encargo del resto.<br>Demostración: las conversaciones de esta página son un ejemplo armado para mostrar el funcionamiento.</p>
