@@ -228,7 +228,7 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
   <div class="ancho">
     <p class="tag">Qué hace</p>
     <h2>Todo lo que PepBOT hace por vos</h2>
-    <p class="pista">Tocá cada una para ver el detalle.</p>
+    <p class="pista">Tocá cualquiera para ver el detalle de todas.</p>
     <div class="grid abre">
       <details><summary><h3>Responde al instante</h3></summary><p>A cualquier hora, con un menú simple: sacar turno, información de la consulta o hablar con el profesional.</p></details>
       <details><summary><h3>Agenda solo</h3></summary><p>Mira los horarios libres en el Google Calendar del consultorio, crea el turno y se lo confirma al paciente con la dirección.</p></details>
@@ -439,6 +439,13 @@ playB.addEventListener('click', () => {
 $('reini').addEventListener('click', () => { pausa = false; reproducir(0); });
 document.addEventListener('keydown', ev => { if (ev.code === 'Space' && ev.target === document.body) { ev.preventDefault(); playB.click(); } });
 $('arranque').addEventListener('click', () => { pausa = false; reproducir(0); });
+}
+</script>
+<script>
+{
+  // "Qué hace": al abrir o cerrar una, se abren o se cierran todas juntas.
+  const ds = [...document.querySelectorAll('.abre details')];
+  ds.forEach(d => d.addEventListener('toggle', () => ds.forEach(o => { if (o.open !== d.open) o.open = d.open; })));
 }
 </script>
 </body>
