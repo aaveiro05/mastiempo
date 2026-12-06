@@ -150,7 +150,7 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
 .grilla{position:relative;height:430px;margin-left:44px;border-left:1px solid var(--line)}
 .hr{position:absolute;left:-44px;right:0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 .hr span{position:relative;top:-9px;background:var(--bot);padding-right:6px}
-.ev{position:absolute;left:8px;right:4px;border-radius:8px;padding:5px 8px;font-size:13px;line-height:1.25;background:var(--soft);border-left:4px solid var(--muted);overflow:hidden}
+.ev{position:absolute;left:8px;right:4px;border-radius:8px;padding:3px 8px;font-size:13px;line-height:1.25;background:var(--soft);border-left:4px solid var(--muted);overflow:hidden}
 .ev small{display:block;color:var(--muted);font-size:12px}
 .ev.bl{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px);border-left-color:var(--ink)}
 .ev.nuevo{background:color-mix(in srgb,var(--rojo) 14%,var(--bot));border-left-color:var(--rojo);animation:sube .4s ease-out}
@@ -179,7 +179,7 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
   .demo .der{order:1;padding:28px 16px}
   .demo .ctls{order:2}
   .demo .caps{order:3;margin-top:14px;margin-bottom:44px}}
-@media (max-width:600px){.pasos,.grid{grid-template-columns:minmax(0,1fr)}.scr{height:560px}.grilla{height:360px}}
+@media (max-width:600px){.pasos,.grid{grid-template-columns:minmax(0,1fr)}.scr{height:560px}.grilla{height:372px}}
 </style>
 </head>
 <body>
@@ -361,7 +361,7 @@ function marcarCaps(k, n) {
 }
 function calendario() {
   const horas = [8, 9, 10, 11, 12];
-  const alto = $('scr').clientHeight < 600 ? 72 : 86;
+  const alto = $('scr').clientHeight < 600 ? 86 : 100;
   const y = h => (h - 8) * alto + 4;
   chat.innerHTML = '';
   const c = document.createElement('div');
