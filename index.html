@@ -17,65 +17,81 @@
 <meta property="og:image:alt" content="MásTIempo: Vos atendé tu negocio, yo me encargo del resto. PepBOT, asistente de turnos por WhatsApp.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Schibsted+Grotesk:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE  directo y cercano: "vos atendé tu negocio, yo me encargo del resto"
-   COLOUR página blanca, texto negro, rojo solo para lo que se tiene que mirar;
-          la demo en una franja negra, el contacto en una franja roja
-   ORDER  promesa → cómo trabajamos → demo de PepBOT → qué hace → cómo está hecho → contacto */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111113;--muted:#5c5c63;--rojo:#d71f26;--rojo-claro:#ff4a50;--soft:#f4f4f5;--line:#e6e6e8;
-  --negro:#0b0b0c;--negro-2:#17171a;--negro-3:#26262b;--claro:#f5f5f5;--gris:#a3a3a8;
-  --frame:#1c1c1f;--chat:#efeae2;--bot:#ffffff;--yo:#d9fdd3;--wa-verde:#00a884;--wa-azul:#027eb5;--wa-gris:#667781;--wa-tilde:#53bdeb}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* VOICE   directo y cercano, de vos; muestra, no vende: "Vos atendé tu negocio. Yo me encargo del resto."
+   IDEA    un día de trabajo: de mañana te escriben, a la noche atiende PepBOT, y a la mañana siguiente charlamos
+   PICTURE arriba, los mensajes de un día cualquiera; en el centro, PepBOT contestando de noche (la demo)
+   COLOUR  blanco de día, negro de noche, rojo #d71f26 solo para lo que se toca
+   TYPE    Schibsted Grotesk para títulos, Figtree para el texto
+   LAYOUT  compu: texto a la izquierda y dibujo a la derecha; celular: una columna */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111113;--muted:#5c5c63;--rojo:#d71f26;--rojo-claro:#ff4a50;--line:#e6e6e8;--soft:#f4f4f5;
+  --negro:#0b0b0c;--negro-2:#17171a;--negro-3:#2a2a30;--claro:#f5f5f5;--gris:#a3a3a8;
+  --frame:#1c1c1f;--chat:#efeae2;--bot:#ffffff;--yo:#d9fdd3;--wa-verde:#00a884;--wa-azul:#027eb5;--wa-gris:#667781;--wa-tilde:#53bdeb;
+  --borde:max(5vw,16px);--pad:clamp(56px,7vw,104px);--tit:"Schibsted Grotesk",Figtree,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+h1,h2,h3{font-family:var(--tit);text-wrap:balance;margin:0}
+h1{font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:1.02;letter-spacing:-.025em}
+h1 span{display:block}
+h1 .rojo{color:var(--rojo)}
+h2{font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin-bottom:30px}
+h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
+.band{padding:var(--pad) var(--borde)}
 .ancho{max-width:1180px;margin-inline:auto}
-h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(38px,5.6vw,68px)}
-h1 em{font-style:normal;color:var(--rojo)}
-h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:24px}
-h3{font-size:18px;margin:0 0 4px;line-height:1.25}
-.tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rojo);margin:0 0 8px}
-.top{padding:20px max(5vw,16px) 0}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.01em}
+.top{padding:22px var(--borde) 0}
+.top .ancho{display:block}
+.logo{font:800 22px Figtree,sans-serif;letter-spacing:-.01em}
 .logo span{color:var(--rojo)}
-.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:36em;margin:22px 0 30px}
-.acc{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font:600 16px Figtree,sans-serif;text-decoration:none;border:2px solid transparent}
+
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;font:600 16px Figtree,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background-color .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn[hidden]{display:none}
 .btn.rojo{background:var(--rojo);color:#fff}
 .btn.rojo:hover{background:#b8191f}
-.btn.wa{background:var(--negro);color:#fff}
-.btn.wa span{color:var(--rojo-claro)}
-.btn.wa:hover{background:var(--negro-3)}
-.btn.borde{border-color:var(--line);color:var(--ink)}
+.btn.borde{background:none;border-color:var(--line);color:var(--ink)}
 .btn.borde:hover{border-color:var(--ink)}
-.btn:focus-visible,.cap:focus-visible,.ctl:focus-visible,.arranque:focus-visible{outline:3px solid var(--rojo-claro);outline-offset:2px}
-.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.pasos li{background:var(--soft);border-radius:16px;padding:22px}
-.pasos .num{width:36px;height:36px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
-.pasos p,.grid p{margin:0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grid>div{background:var(--soft);border-radius:16px;padding:22px}
-.abre{align-items:start}
-.pista{color:var(--muted);margin:-12px 0 20px}
-.abre details{background:var(--soft);border-radius:16px}
-.abre summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border-radius:16px}
-.abre summary::-webkit-details-marker{display:none}
-.abre summary h3{margin:0}
-.abre summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;line-height:1}
-.abre details[open] summary::after{content:"−"}
-.abre summary:hover{background:#ececee}
-.abre summary:focus-visible{outline:3px solid var(--rojo-claro);outline-offset:2px}
-.abre details p{padding:0 22px 20px}
-.dolor{background:var(--soft)}
-.remate{font-size:clamp(18px,1.8vw,22px);margin:36px 0 0;max-width:40em}
-.remate b span{color:var(--rojo)}
-.grid.tec>div{background:none;border-top:3px solid var(--rojo);border-radius:0;padding:18px 0 0}
+.btn:focus-visible,.cap:focus-visible,.ctl:focus-visible,.arranque:focus-visible,.op:focus-visible,.otra:focus-visible{outline:3px solid var(--rojo-claro);outline-offset:2px}
+.acc{display:flex;gap:12px;flex-wrap:wrap}
 
+/* de mañana */
+.hero{display:grid;gap:clamp(36px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,72px)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:33em;margin:24px 0 32px}
+.dia{width:min(400px,100%);justify-self:center;display:grid;gap:10px}
+.dia>p{font:600 15px var(--tit);color:var(--muted);margin:0 0 4px}
+.noti{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 9px;align-items:center;padding:12px 15px 13px;border-radius:18px;background:#f2f2f3;border:1px solid #e6e6e9;font:400 15px Figtree,system-ui,sans-serif;animation:llega .5s ease-out both}
+.noti:nth-of-type(2){animation-delay:.35s}.noti:nth-of-type(3){animation-delay:.7s}.noti:nth-of-type(4){animation-delay:1.05s}.noti:nth-of-type(5){animation-delay:1.7s}
+.noti .ic{width:20px;height:20px;border-radius:6px;background:#25d366;display:grid;place-items:center}
+.noti .app,.noti time{font-size:13px;font-weight:500;color:#6b6b72;font-variant-numeric:tabular-nums}
+.noti b{grid-column:1/-1;font-weight:600;margin-top:5px}
+.noti .tx{grid-column:1/-1;color:#2b2b30}
+.noti.noche{background:var(--negro);border-color:var(--negro)}
+.noti.noche b,.noti.noche .tx{color:var(--claro)}
+.noti.noche .app,.noti.noche time{color:var(--gris)}
+.quien{justify-self:end;margin-top:6px;color:var(--rojo);font-weight:600;text-decoration:none}
+.quien:hover{text-decoration:underline}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.tres>div{border-top:3px solid var(--rojo);padding-top:16px}
+.tres p{margin:0;color:var(--muted)}
+.remate span{color:var(--rojo)}
+.remate{font-size:clamp(19px,1.9vw,24px);line-height:1.4;max-width:34em;margin:48px 0 0}
+
+/* de mañana a noche, y de noche a mañana: sin cortes */
+.anochecer{background:linear-gradient(180deg,#ffffff 0.0%,#fefefe 5.1%,#fbfbfb 10.3%,#f3f3f3 15.4%,#e6e6e6 20.5%,#d3d3d3 25.6%,#bcbcbc 30.8%,#a1a1a2 35.9%,#858586 41.0%,#696969 46.1%,#4e4e4f 51.3%,#373738 56.4%,#242425 61.5%,#171718 66.6%,#0f0f10 71.8%,#0c0c0d 76.9%,#0b0b0c 82.0%),var(--negro);padding:clamp(240px,40vh,420px) var(--borde) clamp(32px,4vw,56px);color:var(--claro)}
+.anochecer p{font:800 clamp(26px,3.2vw,42px)/1.1 var(--tit);letter-spacing:-.02em;margin:0 auto;max-width:1180px}
+.amanecer{height:clamp(260px,42vh,440px);background:linear-gradient(180deg,#0b0b0c 0.0%,#0c0c0d 6.3%,#0f0f10 12.5%,#171718 18.8%,#242425 25.0%,#373738 31.3%,#4e4e4f 37.5%,#696969 43.8%,#858586 50.0%,#a1a1a2 56.3%,#bcbcbc 62.5%,#d3d3d3 68.8%,#e6e6e6 75.0%,#f3f3f3 81.3%,#fbfbfb 87.5%,#fefefe 93.8%,#ffffff 100.0%)}
+
+/* de noche */
+.oscuro{background:var(--negro);color:var(--claro)}
+.oscuro p{color:var(--gris)}
 /* la franja negra de la demo */
 .demo{background:var(--negro);color:var(--claro);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;scroll-margin-top:0}
 .demo .izq{padding:clamp(40px,5vw,80px) max(5vw,16px);display:flex;flex-direction:column;gap:16px}
@@ -155,51 +171,103 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
 .ev.bl{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px);border-left-color:var(--ink)}
 .ev.nuevo{background:color-mix(in srgb,var(--rojo) 14%,var(--bot));border-left-color:var(--rojo);animation:sube .4s ease-out}
 
-/* el contacto, en la franja oscura del final */
-.cta{background:var(--negro);color:var(--claro);text-align:center}
-.cta h2{margin-bottom:10px}
-.cta p{margin:0 auto 26px;max-width:32em;font-size:18px;color:var(--gris)}
-.cta .btn{border-color:var(--negro-3)}
-.cta .btn:hover{border-color:var(--rojo-claro);background:var(--negro)}
-.cta .tel{color:var(--claro);margin:14px auto 0;font-weight:600;white-space:nowrap}
-.pie{font-size:13px;color:var(--gris);background:var(--negro);border-top:1px solid var(--negro-3);padding:24px max(5vw,16px);margin:0;text-align:center}
-.pie b{color:var(--claro)}
-.pie b span{color:var(--rojo-claro)}
+
+.demo{padding-inline:max(0px,calc((100vw - 1180px - 2 * var(--borde)) / 2))}
+.demo .izq{padding:clamp(40px,5vw,80px) var(--borde)}
+.hace{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.hace li{border-top:2px solid var(--rojo);padding-top:16px}
+.hace p{margin:0}
+.pasos{list-style:none;margin:0;padding:0}
+.pasos li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 32px;align-items:baseline;padding:22px 0;border-top:1px solid var(--negro-3)}
+.pasos h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;margin:0}
+.pasos p{margin:0;max-width:34em}
+.hecho{margin:40px 0 0;max-width:46em}
+
+/* el contacto: una charla con PepBOT */
+.charla-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.charla-g>div>p{font-size:18px;color:var(--muted);margin:0;max-width:30em}
+.firma{margin-top:28px !important;color:var(--ink) !important}
+.firma span{display:block;font:700 24px var(--tit);margin-top:4px}
+.charla-col{max-width:460px;width:100%;justify-self:center}
+.charla{display:flex;flex-direction:column;gap:8px}
+.charla .m{max-width:88%;font-size:16px}
+.charla .m.bot{background:#f0f2f5;box-shadow:none}
+.charla .m.yo{box-shadow:none}
+.charla .m p{margin:0;color:#111b21}
+.charla .m.esc-m{padding:2px 4px}
+.ops{display:grid;gap:6px;margin-top:2px;max-width:88%}
+.op{min-height:44px;border:1px solid #dfe3e6;background:#fff;border-radius:12px;color:var(--wa-azul);font:500 15px Figtree,sans-serif;cursor:pointer;text-align:center;padding:8px 12px}
+.op:hover{background:#f5f7f8}
+.op:disabled{cursor:default;color:var(--wa-gris);background:#f5f7f8}
+.op.toque{color:#fff;background:var(--rojo);border-color:var(--rojo)}
+.escribir{display:flex;gap:8px;align-items:center;margin-top:8px}
+.escribir[hidden]{display:none}
+.escribir input{flex:1;min-height:48px;border:1px solid #cfd5d9;border-radius:24px;padding:0 18px;font:16px Figtree,sans-serif;color:var(--ink);background:#fff}
+.escribir input:focus{outline:3px solid var(--rojo-claro);outline-offset:1px;border-color:transparent}
+.escribir button{width:48px;height:48px;border-radius:50%;border:0;background:var(--rojo);display:grid;place-items:center;cursor:pointer;flex:none}
+.escribir button:focus-visible{outline:3px solid var(--rojo-claro);outline-offset:2px}
+.listo{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.listo[hidden]{display:none}
+.otra{background:none;border:0;padding:6px 0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;align-self:flex-start}
+.directo{font-size:14px;color:var(--muted);margin:18px 0 0}
+.directo a{color:var(--rojo);font-weight:600}
+.pie{font-size:13px;color:var(--muted);padding:0 var(--borde) 40px;margin:0}
+.pie .ancho{display:block;border-top:1px solid var(--line);padding-top:22px}
+.pie b span{color:var(--rojo)}
 
 @keyframes sube{from{opacity:0;transform:translateY(8px)}}
 @keyframes pun{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m,.ev.nuevo,.esc i{animation:none}.hoja{transition:none}}
-@media (max-width:980px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes llega{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m,.ev.nuevo,.esc i,.noti{animation:none}.hoja{transition:none}.btn{transition:none}.btn:hover{transform:none}}
+@media (min-width:901px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media (max-width:980px){.hace{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .demo{grid-template-columns:minmax(0,1fr)}
   .demo .izq{display:contents}
-  .demo .izq>*{margin-inline:max(5vw,16px)}
-  .demo .izq>.tag{margin-top:48px}
+  .demo .izq>*{margin-inline:var(--borde)}
+  .demo .izq>h2{margin-top:8px}
   .demo .izq>h2,.demo .izq>.lead{margin-bottom:14px}
   .demo .der{order:1;padding:28px 16px}
   .demo .ctls{order:2}
-  .demo .caps{order:3;margin-top:14px;margin-bottom:44px}}
-@media (max-width:600px){.pasos,.grid{grid-template-columns:minmax(0,1fr)}.scr{height:560px}.grilla{height:372px}}
+  .demo .caps{order:3;margin-top:14px;margin-bottom:44px}
+  .charla-g{grid-template-columns:minmax(0,1fr)}
+  .charla-col{justify-self:stretch;max-width:none}}
+@media (max-width:600px){
+  .tres,.hace{grid-template-columns:minmax(0,1fr)}
+  .pasos li{grid-template-columns:minmax(0,1fr)}
+  .scr{height:560px}.grilla{height:372px}}
 </style>
 </head>
 <body>
-<header class="top"><span class="logo" aria-label="MásTIempo">Más<span>TI</span>empo</span></header>
+<header class="top"><div class="ancho"><span class="logo" aria-label="MásTIempo">Más<span>TI</span>empo</span></div></header>
 
-<section class="band hero">
-  <div class="ancho">
-    <h1>Vos atendé tu negocio.<br><em>Yo me encargo del resto.</em></h1>
-    <p class="lead">Automatizo la atención por WhatsApp de tu negocio: turnos, consultas y recordatorios, sin que tengas que aprender nada nuevo.</p>
-    <div class="acc">
-      <a class="btn rojo" href="#demo">Ver la demo ↓</a>
+<main>
+<section class="band">
+  <div class="ancho hero">
+    <div>
+      <h1><span>Vos atendé tu negocio.</span><span class="rojo">Yo me encargo del resto.</span></h1>
+      <p class="lead">Automatizo la atención por WhatsApp de tu negocio: turnos, consultas y recordatorios, sin que tengas que aprender nada nuevo.</p>
+      <div class="acc">
+        <a class="btn rojo" href="#demo">Ver la demo ↓</a>
+        <a class="btn borde" href="#contacto">Charlemos</a>
+      </div>
+    </div>
+    <div class="dia" aria-label="Mensajes de WhatsApp de un día cualquiera">
+      <p>Un día cualquiera</p>
+        <div class="noti"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>07:52</time><b>Laura</b><span class="tx">¿Atienden mañana?</span></div>
+        <div class="noti"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>10:15</time><b>Carlos</b><span class="tx">¿Cuánto sale la consulta?</span></div>
+        <div class="noti"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>13:05</time><b>Marta</b><span class="tx">¿Dónde quedan?</span></div>
+        <div class="noti"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>16:20</time><b>Jorge</b><span class="tx">Perdón, hoy no voy a poder ir</span></div>
+        <div class="noti noche"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>23:47</time><b>Sofía</b><span class="tx">Hola! quería saber si atienden</span></div>
+      <a class="quien" href="#demo">¿Y esta quién la contesta? ↓</a>
     </div>
   </div>
 </section>
 
-<section class="band dolor" id="problema">
+<section class="band" id="problema">
   <div class="ancho">
-    <p class="tag">¿Te pasa esto?</p>
     <h2>WhatsApp te come el día</h2>
-    <div class="grid tec">
+    <div class="tres">
       <div><h3>Te escriben a cualquier hora</h3><p>A las once de la noche, un domingo, en medio de una consulta. Si no contestás rápido, esa persona le escribe a otro.</p></div>
       <div><h3>Contestás siempre lo mismo</h3><p>¿Atienden mañana? ¿Cuánto sale? ¿Dónde quedan? Las mismas preguntas, todos los días, una por una.</p></div>
       <div><h3>Turnos que se pierden</h3><p>Gente que saca turno y se olvida, o avisa a último momento, y ese horario queda vacío.</p></div>
@@ -208,23 +276,11 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
   </div>
 </section>
 
-<section class="band" id="como">
-  <div class="ancho">
-    <p class="tag">Cómo trabajamos</p>
-    <h2>Vos no tocás nada</h2>
-    <ol class="pasos">
-      <li><div class="num">1</div><h3>Charlamos</h3><p>Me contás cómo trabajás, qué te preguntan siempre y qué te quita tiempo.</p></li>
-      <li><div class="num">2</div><h3>Lo armo</h3><p>Con tus horarios, tus precios y tus textos, conectado a tu WhatsApp y a tu Google Calendar.</p></li>
-      <li><div class="num">3</div><h3>Lo probamos juntos</h3><p>Antes de que lo vea un cliente, lo ajustamos hasta que quede como querés.</p></li>
-      <li><div class="num">4</div><h3>Me encargo</h3><p>Si cambia un horario, un precio o algo falla, lo resuelvo yo.</p></li>
-    </ol>
-  </div>
-</section>
+<div class="anochecer"><p>Así atiende mientras vos descansás.</p></div>
 
 <section class="demo" id="demo">
   <div class="izq">
-    <p class="tag">Lo que te instalo</p>
-    <h2>PepBOT, tu asistente de turnos por WhatsApp</h2>
+    <h2>PepBOT, asistente de turnos por WhatsApp</h2>
     <p class="lead">Contesta las consultas a cualquier hora, agenda los turnos solo en Google Calendar, le recuerda el turno al paciente el día anterior y le avisa al profesional lo importante.</p>
     <p class="nota">Demostración con un consultorio de ejemplo: la conversación, los nombres y los números son ficticios.</p>
     <div class="ctls">
@@ -248,39 +304,57 @@ h3{font-size:18px;margin:0 0 4px;line-height:1.25}
   </div>
 </section>
 
-<section class="band">
+<section class="band oscuro" id="hace">
   <div class="ancho">
-    <p class="tag">Qué hace</p>
-    <h2>Todo lo que PepBOT hace por vos</h2>
-    <p class="pista">Tocá cualquiera para ver el detalle de todas.</p>
-    <div class="grid abre">
-      <details><summary><h3>Responde al instante</h3></summary><p>A cualquier hora, con un menú simple: sacar turno, información de la consulta o hablar con el profesional.</p></details>
-      <details><summary><h3>Agenda solo</h3></summary><p>Mira los horarios libres en el Google Calendar del consultorio, crea el turno y se lo confirma al paciente con la dirección.</p></details>
-      <details><summary><h3>Recuerda el turno</h3></summary><p>El día anterior le escribe al paciente. El que viene no toca nada; el que no puede, cambia de día o cancela con un botón y el lugar queda libre.</p></details>
-      <details><summary><h3>Nunca queda callado</h3></summary><p>Lo que no sabe responder lo deriva al profesional, y si alguien escribe que tiene dolor le pasa su contacto directo.</p></details>
-      <details><summary><h3>El calendario manda</h3></summary><p>Si el profesional borra o mueve un turno en su calendario, PepBOT se entera. No hay que avisarle nada.</p></details>
-      <details><summary><h3>Resumen semanal</h3></summary><p>Cada viernes a las 20 el profesional recibe cuántos turnos se sacaron, cuántos se liberaron, cuántas personas escribieron y qué pedidos le quedan para coordinar. El detalle queda en una planilla.</p></details>
-    </div>
+    <h2>Lo que hace PepBOT</h2>
+    <ul class="hace">
+      <li><h3>Responde al instante</h3><p>A cualquier hora, con un menú simple: sacar turno, información de la consulta o hablar con el profesional.</p></li>
+      <li><h3>Agenda solo</h3><p>Mira los horarios libres en el Google Calendar del consultorio, crea el turno y se lo confirma al paciente con la dirección.</p></li>
+      <li><h3>El calendario manda</h3><p>Si el profesional borra o mueve un turno en su calendario, PepBOT se entera. No hay que avisarle nada.</p></li>
+      <li><h3>Recuerda el turno</h3><p>El día anterior le escribe al paciente. El que viene no toca nada; el que no puede, cambia de día o cancela con un botón y el lugar queda libre.</p></li>
+      <li><h3>Nunca queda callado</h3><p>Lo que no sabe responder lo deriva al profesional, y si alguien escribe que tiene dolor le pasa su contacto directo.</p></li>
+      <li><h3>Resumen semanal</h3><p>Cada viernes a las 20 el profesional recibe cuántos turnos se sacaron, cuántos se liberaron, cuántas personas escribieron y qué pedidos le quedan para coordinar. El detalle queda en una planilla.</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band oscuro" id="como" style="padding-top:0">
   <div class="ancho">
-    <p class="tag">Cómo está hecho</p>
-    <div class="grid tec">
-      <div><h3>WhatsApp oficial</h3><p>Usa la API oficial de WhatsApp Business de Meta, con el número de tu negocio.</p></div>
-      <div><h3>Herramientas que ya conocés</h3><p>Los turnos quedan en Google Calendar y los registros en Google Sheets. No hay que aprender un sistema nuevo.</p></div>
-      <div><h3>Se adapta a tu rubro</h3><p>Acá lo ves en un consultorio, pero no se queda ahí. ¿Atendés con turnos o te escriben todo el día por lo mismo? Contame cómo trabajás y vemos qué puede hacer por vos…</p></div>
-    </div>
+    <h2>Vos no tocás nada</h2>
+    <ol class="pasos">
+      <li><h3>Charlamos</h3><p>Me contás cómo trabajás, qué te preguntan siempre y qué te quita tiempo.</p></li>
+      <li><h3>Lo armo</h3><p>Con tus horarios, tus precios y tus textos, conectado a tu WhatsApp y a tu Google Calendar.</p></li>
+      <li><h3>Lo probamos juntos</h3><p>Antes de que lo vea un cliente, lo ajustamos hasta que quede como querés.</p></li>
+      <li><h3>Me encargo</h3><p>Si cambia un horario, un precio o algo falla, lo resuelvo yo.</p></li>
+    </ol>
+    <p class="hecho">Usa la API oficial de WhatsApp de Meta, con el número de tu negocio. Los turnos quedan en tu Google Calendar y los registros en Google Sheets: no hay que aprender un sistema nuevo.</p>
   </div>
 </section>
 
-<section class="band cta" id="contacto">
-  <h2>¿Te imaginás algo así en tu negocio?</h2>
-  <p>Escribime por WhatsApp, contame a qué te dedicás y lo pensamos juntos.</p>
-  <a class="btn wa" href="https://wa.me/5493705048495">Escribir por <span>WhatsApp</span></a>
+<div class="amanecer" aria-hidden="true"></div>
+
+<section class="band" id="contacto" style="padding-top:0">
+  <div class="ancho charla-g">
+    <div>
+      <h2>¿Te imaginás algo así en tu negocio?</h2>
+      <p>Acá lo ves en un consultorio, pero sirve para cualquier negocio que trabaje con turnos o que conteste todo el día lo mismo. Contame cómo trabajás y lo pensamos juntos.</p>
+      <p class="firma">Te respondo yo, personalmente.<span>Alejo</span></p>
+    </div>
+    <div class="charla-col">
+      <div class="charla" id="charla" aria-live="polite">
+        <div class="m bot"><p>¡Hola! Soy PepBOT 👋 Antes de pasarte con Alejo, contame: ¿a qué te dedicás?</p></div>
+      </div>
+      <form class="escribir" id="escribir" hidden>
+        <label for="rubro" class="sr">Tu respuesta</label>
+        <input type="text" id="rubro" name="rubro" maxlength="60" autocomplete="off" placeholder="Ej.: odontología, peluquería…">
+        <button type="submit" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button>
+      </form>
+      <p class="directo" id="directo-p">¿Preferís escribirme directo? <a id="directo" href="https://wa.me/5493705048495" target="_blank" rel="noopener">Abrí WhatsApp</a></p>
+    </div>
+  </div>
 </section>
-<p class="pie"><b>Más<span>TI</span>empo</b> · Vos atendé tu negocio, yo me encargo del resto.<br>Demostración: las conversaciones de esta página son un ejemplo armado para mostrar el funcionamiento.</p>
+</main>
+<footer class="pie"><div class="ancho"><b>Más<span>TI</span>empo</b> · Vos atendé tu negocio, yo me encargo del resto.<br>Demostración: las conversaciones y los mensajes de esta página son un ejemplo armado para mostrar el funcionamiento.</div></footer>
 
 <script>
 {
@@ -466,9 +540,81 @@ $('arranque').addEventListener('click', () => { pausa = false; reproducir(0); })
 </script>
 <script>
 {
-  // "Qué hace": al abrir o cerrar una, se abren o se cierran todas juntas.
-  const ds = [...document.querySelectorAll('.abre details')];
-  ds.forEach(d => d.addEventListener('toggle', () => ds.forEach(o => { if (o.open !== d.open) o.open = d.open; })));
+  // El contacto: PepBOT hace dos preguntas y arma el mensaje para WhatsApp. La página no guarda nada.
+  const NUMERO = '5493705048495';
+  const MAIL = ''; // cuando exista el mail de MásTIempo, va acá y aparece el botón
+  const OPCIONES = ['Dar turnos', 'Contestar siempre lo mismo', 'Gente que falta a los turnos', 'Otra cosa'];
+  const charla = document.getElementById('charla'), escribir = document.getElementById('escribir'), campo = document.getElementById('rubro');
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inicio = charla.innerHTML;
+  let rubro = '', corrida = 0;
+
+  const burbuja = (texto, yo) => {
+    const d = document.createElement('div');
+    d.className = 'm ' + (yo ? 'yo' : 'bot');
+    const p = document.createElement('p'); p.textContent = texto; d.appendChild(p);
+    charla.appendChild(d); return d;
+  };
+  const escribiendo = async tok => {
+    const d = document.createElement('div');
+    d.className = 'm bot esc-m'; d.innerHTML = '<span class="esc"><i></i><i></i><i></i></span>';
+    charla.appendChild(d);
+    await new Promise(r => setTimeout(r, reducido ? 150 : 700));
+    d.remove(); return tok === corrida;
+  };
+  const mensaje = tiempo => {
+    let m = 'Hola! Vi la página de MásTIempo.';
+    if (rubro) m += '\nMe dedico a: ' + rubro + '.';
+    if (tiempo) m += '\nLo que más tiempo me saca: ' + tiempo.toLowerCase() + '.';
+    return m + '\n¿Charlamos?';
+  };
+  const enlace = (clase, texto, href) => {
+    const a = document.createElement('a');
+    a.className = 'btn ' + clase; a.textContent = texto; a.href = href;
+    if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  async function preguntarTiempo(tok) {
+    if (!await escribiendo(tok)) return;
+    burbuja('¿Y qué es lo que más tiempo te saca?');
+    const ops = document.createElement('div'); ops.className = 'ops';
+    OPCIONES.forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.textContent = t;
+      b.addEventListener('click', () => elegir(t, b, ops, tok));
+      ops.appendChild(b);
+    });
+    charla.appendChild(ops);
+  }
+  async function elegir(t, b, ops, tok) {
+    ops.querySelectorAll('.op').forEach(o => o.disabled = true);
+    b.classList.add('toque');
+    burbuja(t, true);
+    if (!await escribiendo(tok)) return;
+    burbuja('Listo, ya tengo todo. Tocá el botón y me llega tu mensaje por WhatsApp; lo revisás antes de mandarlo.');
+    const m = mensaje(t);
+    const fila = document.createElement('div'); fila.className = 'listo';
+    fila.appendChild(enlace('rojo', 'Mandar por WhatsApp', 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(m)));
+    if (MAIL) fila.appendChild(enlace('borde', 'Mandar por mail', 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Consulta desde la página') + '&body=' + encodeURIComponent(m)));
+    charla.appendChild(fila);
+    const otra = document.createElement('button'); otra.type = 'button'; otra.className = 'otra'; otra.textContent = 'Empezar de nuevo';
+    otra.addEventListener('click', reiniciar);
+    charla.appendChild(otra);
+    document.getElementById('directo-p').hidden = true;
+  }
+  function reiniciar() {
+    corrida++; rubro = ''; campo.value = '';
+    charla.innerHTML = inicio; escribir.hidden = false;
+    document.getElementById('directo-p').hidden = false;
+  }
+  escribir.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = campo.value.trim().replace(/\s+/g, ' ').slice(0, 60);
+    if (!v) { campo.focus(); return; }
+    rubro = v; escribir.hidden = true;
+    burbuja(v, true);
+    preguntarTiempo(corrida);
+  });
+  escribir.hidden = false;
 }
 </script>
 </body>
