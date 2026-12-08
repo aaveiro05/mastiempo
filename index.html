@@ -81,7 +81,8 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .tres>div{border-top:3px solid var(--rojo);padding-top:16px}
 .tres p{margin:0;color:var(--muted)}
-.remate span{color:var(--rojo)}
+.remate span,.pb{color:var(--rojo)}
+.oscuro .pb,.demo .pb{color:var(--rojo-claro)}
 .remate{font-size:clamp(19px,1.9vw,24px);line-height:1.4;max-width:34em;margin:48px 0 0}
 
 /* de mañana a noche, y de noche a mañana: sin cortes */
@@ -100,8 +101,10 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
 .demo .lead{color:var(--gris);font-size:17px;max-width:34em;margin:0}
 .nota{font-size:13px;color:var(--gris);margin:0}
 .ctls{display:flex;gap:10px;flex-wrap:wrap}
-.ctl{min-height:44px;padding:0 20px;border-radius:22px;border:2px solid var(--claro);background:var(--claro);color:var(--negro);font:600 16px Figtree,sans-serif;cursor:pointer}
-.ctl.sec{background:none;color:var(--claro);border-color:var(--negro-3)}
+.ctl{min-height:44px;padding:0 20px;border-radius:22px;border:2px solid var(--rojo);background:var(--rojo);color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer}
+.ctl:hover{background:#b8191f;border-color:#b8191f}
+.ctl.sec{background:none;color:var(--rojo-claro);border-color:var(--rojo)}
+.ctl.sec:hover{background:var(--negro-2)}
 .ctl[hidden]{display:none}
 .caps{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
 .cap{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
@@ -175,7 +178,8 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
 .demo{padding-inline:max(0px,calc((100vw - 1180px - 2 * var(--borde)) / 2))}
 .demo .izq{padding:clamp(40px,5vw,80px) var(--borde)}
 .hace{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
-.hace li{border-top:2px solid var(--rojo);padding-top:16px}
+.hace li{border-top:1px solid var(--negro-3);padding-top:16px}
+.hace h3{color:var(--rojo-claro)}
 .hace p{margin:0}
 .pasos{list-style:none;margin:0;padding:0}
 .pasos li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 32px;align-items:baseline;padding:22px 0;border-top:1px solid var(--negro-3)}
@@ -280,7 +284,7 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
 
 <section class="demo" id="demo">
   <div class="izq">
-    <h2>PepBOT, asistente de turnos por WhatsApp</h2>
+    <h2><span class="pb">PepBOT</span>, asistente de turnos por WhatsApp</h2>
     <p class="lead">Contesta las consultas a cualquier hora, agenda los turnos solo en Google Calendar, le recuerda el turno al paciente el día anterior y le avisa al profesional lo importante.</p>
     <p class="nota">Demostración con un consultorio de ejemplo: la conversación, los nombres y los números son ficticios.</p>
     <div class="ctls">
@@ -300,17 +304,17 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
         <button class="arranque" id="arranque" type="button"><span class="bola"><i></i></span>Ver la demo<small>Mirá cómo atiende PepBOT, paso a paso</small></button>
       </div>
     </div>
-    <p class="leyenda" id="ley"><b>Así conversa PepBOT</b>Tocá ▶ cuando quieras. La podés pausar o saltar a cualquier parte.</p>
+    <p class="leyenda" id="ley"><b>Así conversa <span class="pb">PepBOT</span></b>Tocá ▶ cuando quieras. La podés pausar o saltar a cualquier parte.</p>
   </div>
 </section>
 
 <section class="band oscuro" id="hace">
   <div class="ancho">
-    <h2>Lo que hace PepBOT</h2>
+    <h2>Lo que hace <span class="pb">PepBOT</span></h2>
     <ul class="hace">
       <li><h3>Responde al instante</h3><p>A cualquier hora, con un menú simple: sacar turno, información de la consulta o hablar con el profesional.</p></li>
       <li><h3>Agenda solo</h3><p>Mira los horarios libres en el Google Calendar del consultorio, crea el turno y se lo confirma al paciente con la dirección.</p></li>
-      <li><h3>El calendario manda</h3><p>Si el profesional borra o mueve un turno en su calendario, PepBOT se entera. No hay que avisarle nada.</p></li>
+      <li><h3>El calendario manda</h3><p>Si el profesional borra o mueve un turno en su calendario, <span class="pb">PepBOT</span> se entera. No hay que avisarle nada.</p></li>
       <li><h3>Recuerda el turno</h3><p>El día anterior le escribe al paciente. El que viene no toca nada; el que no puede, cambia de día o cancela con un botón y el lugar queda libre.</p></li>
       <li><h3>Nunca queda callado</h3><p>Lo que no sabe responder lo deriva al profesional, y si alguien escribe que tiene dolor le pasa su contacto directo.</p></li>
       <li><h3>Resumen semanal</h3><p>Cada viernes a las 20 el profesional recibe cuántos turnos se sacaron, cuántos se liberaron, cuántas personas escribieron y qué pedidos le quedan para coordinar. El detalle queda en una planilla.</p></li>
