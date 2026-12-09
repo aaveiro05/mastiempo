@@ -546,7 +546,7 @@ $('arranque').addEventListener('click', () => { pausa = false; reproducir(0); })
 {
   // El contacto: PepBOT hace dos preguntas y arma el mensaje para WhatsApp. La página no guarda nada.
   const NUMERO = '5493705048495';
-  const MAIL = ''; // cuando exista el mail de MásTIempo, va acá y aparece el botón
+  const MAIL = 'esmastiempo@gmail.com';
   const OPCIONES = ['Dar turnos', 'Contestar siempre lo mismo', 'Gente que falta a los turnos', 'Otra cosa'];
   const charla = document.getElementById('charla'), escribir = document.getElementById('escribir'), campo = document.getElementById('rubro');
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -594,7 +594,7 @@ $('arranque').addEventListener('click', () => { pausa = false; reproducir(0); })
     b.classList.add('toque');
     burbuja(t, true);
     if (!await escribiendo(tok)) return;
-    burbuja('Listo, ya tengo todo. Tocá el botón y me llega tu mensaje por WhatsApp; lo revisás antes de mandarlo.');
+    burbuja(MAIL ? 'Listo, ya tengo todo. Mandámelo por WhatsApp o por mail, como te quede más cómodo; lo revisás antes de mandarlo.' : 'Listo, ya tengo todo. Tocá el botón y me llega tu mensaje por WhatsApp; lo revisás antes de mandarlo.');
     const m = mensaje(t);
     const fila = document.createElement('div'); fila.className = 'listo';
     fila.appendChild(enlace('rojo', 'Mandar por WhatsApp', 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(m)));
