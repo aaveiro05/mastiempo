@@ -65,25 +65,43 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
 /* de mañana */
 .hero{display:grid;gap:clamp(36px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,72px)}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:33em;margin:24px 0 32px}
-.avisos{width:min(420px,100%);justify-self:center;display:grid;gap:10px;padding:22px 18px 16px;border-radius:34px;background:linear-gradient(180deg,#eeeef1,#f5f5f7);border:1px solid #e0e0e5}
-.avisos>p{font:600 15px var(--tit);color:var(--muted);margin:0 0 4px}
-.noti{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 9px;align-items:center;padding:12px 15px 13px;border-radius:18px;background:#fff;border:1px solid #e8e8eb;font:400 15px Figtree,system-ui,sans-serif;animation:llega .5s ease-out both}
-.noti:nth-of-type(2){animation-delay:.35s}.noti:nth-of-type(3){animation-delay:.7s}.noti:nth-of-type(4){animation-delay:1.05s}.noti:nth-of-type(5){animation-delay:1.7s}
-.noti .ic{width:20px;height:20px;border-radius:6px;background:#25d366;display:grid;place-items:center}
-.noti .app,.noti time{font-size:13px;font-weight:500;color:#6b6b72;font-variant-numeric:tabular-nums}
-.noti b{grid-column:1/-1;font-weight:600;margin-top:5px}
-.noti .tx{grid-column:1/-1;color:#2b2b30}
-.noti.noche{background:var(--negro);border-color:var(--negro)}
-.noti.noche b,.noti.noche .tx{color:var(--claro)}
-.noti.noche .app,.noti.noche time{color:var(--gris)}
+/* el celular: el día pasa en la pantalla bloqueada */
+.lado{justify-self:center;display:grid;gap:16px}
+.bloque{display:grid;justify-items:center}
+.cel{width:288px;height:590px;border-radius:46px;background:#1d1d21;padding:9px;box-shadow:inset 0 0 0 1px #34343b,0 0 0 1px #000,0 34px 60px -28px rgba(0,0,0,.45)}
+.pantalla{position:relative;height:100%;overflow:hidden;border-radius:38px;background:#222226;padding:46px 12px 0;color:#fff;transition:background-color .9s linear}
+.pantalla::before{content:"";position:absolute;top:11px;left:50%;width:84px;height:24px;border-radius:12px;background:#000;transform:translateX(-50%)}
+.reloj{text-align:center;margin-bottom:20px}
+.reloj .fecha{display:block;font:500 13px Figtree,system-ui,sans-serif;color:var(--rojo-claro);opacity:.9}
+.reloj .hora{display:block;color:#fff;font:700 62px/1.05 var(--tit);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pila{display:grid;gap:7px}
+.noti{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1px 8px;align-items:center;padding:9px 11px 10px;border-radius:16px;background:rgba(255,255,255,.11);font:400 13.5px Figtree,system-ui,sans-serif;color:#fff}
+.noti[hidden]{display:none}
+.noti .ic{width:18px;height:18px;border-radius:5px;background:#25d366;display:grid;place-items:center}
+.noti .app,.noti time{font-size:12px;font-weight:500;color:#b9b9bf;font-variant-numeric:tabular-nums}
+.noti b{grid-column:1/-1;font-weight:600;margin-top:3px}
+.noti .tx{grid-column:1/-1;color:#e9e9ec}
+.noti.noche{background:#fff;color:var(--ink)}
+.noti.noche .tx{color:#2b2b30}
+.noti.noche .app,.noti.noche time{color:#6b6b72}
+.noti.entra{animation:entra .45s cubic-bezier(.2,.8,.2,1) both}
+.noti.funde{animation:funde .6s ease both}
+.quien{justify-self:center;color:var(--rojo);font-weight:600;text-decoration:none;transition:opacity .5s}
+.quien.espera{opacity:0}
+.band.inicio{padding-bottom:clamp(36px,4vw,56px)}
+#problema{padding-top:clamp(44px,5vw,72px)}
 .quien{justify-self:end;margin-top:6px;color:var(--rojo);font-weight:600;text-decoration:none}
 .quien:hover{text-decoration:underline}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .tres>div{border-top:3px solid var(--rojo);padding-top:16px}
 .tres p{margin:0;color:var(--muted)}
 .remate span,.pb{color:var(--rojo)}
-.oscuro .pb,.demo .pb{color:var(--rojo-claro)}
+.oscuro .pb,.demo .pb,#como h2{color:var(--rojo-claro)}
 .remate{font-size:clamp(19px,1.9vw,24px);line-height:1.4;max-width:34em;margin:48px 0 0}
+
+/* al pasar, los títulos aparecen suave, cada vez (sin JS se ven igual) */
+.js .aparece{opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .aparece.vista{opacity:1;transform:none}
 
 /* de mañana a noche, y de noche a mañana: sin cortes */
 .anochecer{background:linear-gradient(180deg,#ffffff 0.0%,#fefefe 5.1%,#fbfbfb 10.3%,#f3f3f3 15.4%,#e6e6e6 20.5%,#d3d3d3 25.6%,#bcbcbc 30.8%,#a1a1a2 35.9%,#858586 41.0%,#696969 46.1%,#4e4e4f 51.3%,#373738 56.4%,#242425 61.5%,#171718 66.6%,#0f0f10 71.8%,#0c0c0d 76.9%,#0b0b0c 82.0%),var(--negro);padding:clamp(240px,40vh,420px) var(--borde) clamp(32px,4vw,56px);color:var(--claro)}
@@ -221,8 +239,9 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
 
 @keyframes sube{from{opacity:0;transform:translateY(8px)}}
 @keyframes pun{50%{opacity:.25}}
-@keyframes llega{from{opacity:0;transform:translateY(12px)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m,.ev.nuevo,.esc i,.noti{animation:none}.hoja{transition:none}.btn{transition:none}.btn:hover{transform:none}}
+@keyframes funde{from{opacity:0}}
+@keyframes entra{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m,.ev.nuevo,.esc i,.noti{animation:none}.js .aparece{transform:none}.hoja{transition:none}.btn{transition:none}.btn:hover{transform:none}}
 @media (min-width:901px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 @media (max-width:980px){.hace{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
@@ -237,6 +256,7 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
   .charla-g{grid-template-columns:minmax(0,1fr)}
   .charla-col{justify-self:stretch;max-width:none}}
 @media (max-width:600px){
+  .cel{width:262px;height:540px}.reloj .hora{font-size:54px}
   .tres,.hace{grid-template-columns:minmax(0,1fr)}
   .pasos li{grid-template-columns:minmax(0,1fr)}
   .scr{height:560px}.grilla{height:372px}}
@@ -246,7 +266,7 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
 <header class="top"><div class="ancho"><span class="logo" aria-label="MásTIempo">Más<span>TI</span>empo</span></div></header>
 
 <main>
-<section class="band">
+<section class="band inicio">
   <div class="ancho hero">
     <div>
       <h1><span>Vos atendé tu negocio.</span><span class="rojo">Yo me encargo del resto.</span></h1>
@@ -256,13 +276,19 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
         <a class="btn borde" href="#contacto">Charlemos</a>
       </div>
     </div>
-    <div class="avisos" aria-label="Mensajes de WhatsApp de un día cualquiera">
-      <p>Un día cualquiera</p>
-        <div class="noti"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>07:52</time><b>Laura</b><span class="tx">¿Atienden mañana?</span></div>
-        <div class="noti"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>10:15</time><b>Carlos</b><span class="tx">¿Cuánto sale la consulta?</span></div>
-        <div class="noti"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>13:05</time><b>Marta</b><span class="tx">¿Dónde quedan?</span></div>
-        <div class="noti"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>16:20</time><b>Jorge</b><span class="tx">Perdón, hoy no voy a poder ir</span></div>
-        <div class="noti noche"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>23:47</time><b>Sofía</b><span class="tx">Hola! quería saber si atienden</span></div>
+    <div class="lado">
+      <div class="bloque" role="img" aria-label="La pantalla de un celular con los mensajes de WhatsApp de un día cualquiera, desde las 7:52 hasta las 23:47">
+        <div class="cel"><div class="pantalla">
+          <div class="reloj"><span class="fecha">Un día cualquiera</span><time class="hora">23:47</time></div>
+          <div class="pila">
+          <div class="noti noche"><span class="ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>23:47</time><b>Sofía</b><span class="tx">Hola! quería saber si atienden</span></div>
+          <div class="noti"><span class="ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>16:20</time><b>Jorge</b><span class="tx">Perdón, hoy no voy a poder ir</span></div>
+          <div class="noti"><span class="ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>13:05</time><b>Marta</b><span class="tx">¿Dónde quedan?</span></div>
+          <div class="noti"><span class="ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>10:15</time><b>Carlos</b><span class="tx">¿Cuánto sale la consulta?</span></div>
+          <div class="noti"><span class="ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><span class="app">WhatsApp</span><time>07:52</time><b>Laura</b><span class="tx">¿Atienden mañana?</span></div>
+          </div>
+        </div></div>
+      </div>
       <a class="quien" href="#demo">¿Y esta quién la contesta? ↓</a>
     </div>
   </div>
@@ -620,6 +646,76 @@ $('arranque').addEventListener('click', () => { pausa = false; reproducir(0); })
   });
   escribir.hidden = false;
 }
+</script>
+<script>
+(() => {
+  const pant = document.querySelector('.pantalla'); if (!pant) return;
+  const hora = pant.querySelector('.hora'), fecha = pant.querySelector('.fecha'), quien = document.querySelector('.quien');
+  const notis = [...pant.querySelectorAll('.noti')].reverse();          // de la mañana a la noche
+  const min = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const txt = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  // la pantalla se apaga a medida que avanza el día: gris de mañana, negro de noche
+  const luz = m => { const t = Math.min(1, Math.max(0, (m - 420) / 1000)); const c = Math.round(36 - 26 * t); return 'rgb(' + c + ',' + c + ',' + (c + 3) + ')'; };
+  try { const f = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date()).replace(',', ''); fecha.textContent = f[0].toUpperCase() + f.slice(1); } catch (e) {}
+  // Con "menos movimiento" (Windows con las animaciones apagadas) el día pasa igual,
+  // pero los mensajes aparecen sin deslizarse.
+  const suave = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  const corre = (de, a, ms) => new Promise(r => {                     // el reloj avanza rápido hasta la hora del mensaje
+    const t0 = performance.now();
+    const paso = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3), m = Math.round(de + (a - de) * e);
+      hora.textContent = txt(m); pant.style.background = luz(m); k < 1 ? requestAnimationFrame(paso) : r(); };
+    requestAnimationFrame(paso);
+  });
+  const aparece = n => {                                                // FLIP: los de abajo bajan suave
+    if (suave) { n.hidden = false; n.classList.remove('funde'); void n.offsetWidth; n.classList.add('funde'); return; }
+    const antes = notis.filter(x => !x.hidden).map(x => [x, x.getBoundingClientRect().top]);
+    n.hidden = false; n.classList.remove('entra'); void n.offsetWidth; n.classList.add('entra');
+    for (const [x, y] of antes) { const d = y - x.getBoundingClientRect().top; if (!d) continue;
+      x.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  };
+  // Cada vez que el celular sale de la pantalla y vuelve, el día empieza de nuevo.
+  let visible = false, vuelta = 0;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { if (visible) { visible = false; vuelta++; } }
+    else if (e.intersectionRatio >= .35 && !visible) { visible = true; vuelta++; }
+  }, { threshold: [0, .35] }).observe(pant);
+  (async function dia() {
+    for (;;) {
+      notis.forEach(n => n.hidden = true); quien.classList.add('espera');
+      let ahora = min('07:40'); hora.textContent = txt(ahora); pant.style.background = luz(ahora);
+      while (!visible) await espera(250);                               // no gasta nada si no se está mirando
+      const esta = vuelta, sigue = () => vuelta === esta;
+      await espera(600);
+      for (const n of notis) {
+        if (!sigue()) break;
+        const t = min(n.querySelector('time').textContent);
+        await corre(ahora, t, n === notis[0] ? 500 : 1100); ahora = t;
+        if (!sigue()) break;
+        aparece(n); await espera(n.classList.contains('noche') ? 900 : 650);
+      }
+      if (!sigue()) continue;
+      quien.classList.remove('espera');
+      for (let t = 0; t < 9000 && sigue(); t += 250) await espera(250); // pausa de noche, y otra vuelta
+    }
+  })();
+})();
+</script>
+<script>
+(() => {
+  // Los títulos aparecen suave cada vez que llegan a la pantalla. Con "menos movimiento"
+  // solo se aclaran, sin subir.
+  if (!('IntersectionObserver' in window)) return;
+  const partes = document.querySelectorAll('main h2, .anochecer p');
+  document.documentElement.classList.add('js');
+  const entra = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('vista');
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  const sale = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) e.target.classList.remove('vista');        // ya no se ve: queda listo para la próxima
+  }));
+  partes.forEach(p => { p.classList.add('aparece'); entra.observe(p); sale.observe(p); });
+})();
 </script>
 </body>
 </html>
