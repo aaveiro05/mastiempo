@@ -339,7 +339,7 @@ h3{font-weight:700;font-size:19px;line-height:1.25;margin-bottom:6px}
         <button class="arranque" id="arranque" type="button"><span class="bola"><i></i></span>Ver la demo<small>Mirá cómo atiende PepBOT, paso a paso</small></button>
       </div>
     </div>
-    <p class="leyenda" id="ley"><b>Así conversa <span class="pb">PepBOT</span></b>Tocá ▶ cuando quieras. La podés pausar o saltar a cualquier parte.</p>
+    <p class="leyenda" id="ley"><b>Así conversa <span class="pb">PepBOT</span></b>Tocá ▶ cuando quieras. Como en una historia, tocá la pantalla para pasar a la parte siguiente, o el borde izquierdo para volver.</p>
   </div>
 </section>
 
@@ -423,7 +423,7 @@ const ESCENAS = [
     ['hoja','Horarios libres',[['8:30 hs','miércoles 9/12 · 30 minutos'],['9:30 hs','miércoles 9/12 · 30 minutos'],['10:00 hs','miércoles 9/12 · 30 minutos']],1,'Ver horarios'],
     ['bot','✅ *Turno confirmado*\n\nMaría, te esperamos el *miércoles 9/12 a las 9:30*.\n\n📍 Av. Demo 123\n💰 La consulta vale $20.000.\n\nSi no podés venir, escribí *cancelar* y elegís otro día.']]},
   {t:'Aparece en la agenda', c:'El turno queda solo en el Google Calendar de la Dra. Si ella lo borra o lo mueve, el asistente se entera.', h:'09:12', cal:true, hd:{n:'Agenda · Consultorio Demo', s:'Google Calendar', av:'AG'}, ev:[
-    ['pausa',1200],['nuevo'],['pausa',3800]]},
+    ['pausa',600],['nuevo'],['pausa',2200]]},
   {t:'Recuerda el turno el día anterior', c:'El que viene no toca nada. El que no puede, libera el lugar con un toque.', h:'10:00', hd:CHAT, ev:[
     ['sys','Martes 8/12'],
     ['bot','Hola María 👋 Te recordamos tu turno en Consultorio Demo: *miércoles 9/12 a las 9:30*.\n\nSi venís, no hace falta que respondas. Si no podés, tocá un botón así le damos el lugar a otra persona.', ['Cambiar de día','Cancelar turno']],
@@ -447,6 +447,8 @@ const chat = $('chat'), hoja = $('hoja'), caps = $('caps'), playB = $('play'), s
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = s => esc(s).replace(/\*(.+?)\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 let corrida = 0, pausa = false, actual = 0, fin = false, empezo = false;
+// Ritmo de la demo, en milisegundos (más corto = más rápida, como una historia).
+const V = {sys:300, yoAntes:450, yoDespues:350, escribe:450, leerBase:700, leerPorLetra:15, leerMax:3400, toque:450, despues:300, hojaAbre:400, hojaMira:900, hojaElige:500, entreEscenas:1000};
 
 caps.innerHTML = ESCENAS.map((e, i) => '<li><button class="cap" type="button" data-i="' + i + '"><span class="pt"></span><span class="tt">' + esc(e.t) + '</span><span class="bar"><i></i></span></button></li>').join('');
 caps.addEventListener('click', ev => { const b = ev.target.closest('.cap'); if (b) { pausa = false; reproducir(Number(b.dataset.i)); } });
@@ -493,38 +495,38 @@ function calendario() {
 }
 async function evento(e, tok) {
   const [tipo] = e;
-  if (tipo === 'sys') { const d = document.createElement('div'); d.className = 'sys'; d.textContent = e[1]; chat.appendChild(d); bajar(); return esperar(500, tok); }
+  if (tipo === 'sys') { const d = document.createElement('div'); d.className = 'sys'; d.textContent = e[1]; chat.appendChild(d); bajar(); return esperar(V.sys, tok); }
   if (tipo === 'pausa') return esperar(e[1], tok);
-  if (tipo === 'yo') { if (!await esperar(900, tok)) return false; burbuja(fmt(e[1]), true); return esperar(700, tok); }
-  if (tipo === 'audio') { if (!await esperar(700, tok)) return false; burbuja('<span class="audio"><i class="play"></i><i class="onda"></i>0:12</span>', true); return esperar(800, tok); }
+  if (tipo === 'yo') { if (!await esperar(V.yoAntes, tok)) return false; burbuja(fmt(e[1]), true); return esperar(V.yoDespues, tok); }
+  if (tipo === 'audio') { if (!await esperar(V.yoAntes, tok)) return false; burbuja('<span class="audio"><i class="play"></i><i class="onda"></i>0:12</span>', true); return esperar(V.yoDespues, tok); }
   if (tipo === 'bot') {
     const t = document.createElement('div'); t.className = 'm'; t.innerHTML = '<span class="esc"><i></i><i></i><i></i></span>';
     chat.appendChild(t); bajar();
-    if (!await esperar(900 + Math.min(e[1].length * 4, 700), tok)) return false;
+    if (!await esperar(V.escribe + Math.min(e[1].length * 2, 350), tok)) return false;
     t.remove();
     burbuja(fmt(e[1]) + (e[2] ? '<span class="btns">' + e[2].map(b => '<span>' + esc(b) + '</span>').join('') + '</span>' : ''));
-    return esperar(Math.min(900 + e[1].length * 22, 4200), tok);
+    return esperar(Math.min(V.leerBase + e[1].length * V.leerPorLetra, V.leerMax), tok);
   }
   if (tipo === 'tap') {
     const ult = [...chat.querySelectorAll('.btns span')].reverse().find(s => s.textContent === e[1]);
     if (ult) ult.classList.add('toque');
-    if (!await esperar(800, tok)) return false;
+    if (!await esperar(V.toque, tok)) return false;
     burbuja(fmt(e[1]), true);
-    return esperar(600, tok);
+    return esperar(V.despues, tok);
   }
   if (tipo === 'hoja') {
     const [, titulo, filas, elegida, boton] = e;
     const ult = [...chat.querySelectorAll('.btns span')].reverse().find(s => s.textContent === boton);
     if (ult) ult.classList.add('toque');
-    if (!await esperar(700, tok)) return false;
+    if (!await esperar(V.hojaAbre, tok)) return false;
     hoja.innerHTML = '<b>' + esc(titulo) + '</b>' + filas.map(f => '<div class="fila"><div>' + esc(f[0]) + '<small>' + esc(f[1]) + '</small></div><i class="rd"></i></div>').join('');
     hoja.classList.add('ab');
-    if (!await esperar(1600, tok)) return false;
+    if (!await esperar(V.hojaMira, tok)) return false;
     hoja.querySelectorAll('.fila')[elegida].classList.add('toque');
-    if (!await esperar(900, tok)) return false;
+    if (!await esperar(V.hojaElige, tok)) return false;
     hoja.classList.remove('ab');
     burbuja(fmt(filas[elegida][0]) + '<br><small>' + esc(filas[elegida][1]) + '</small>', true);
-    return esperar(600, tok);
+    return esperar(V.despues, tok);
   }
   if (tipo === 'nuevo') {
     const c = chat.querySelector('.cal'), g = $('grilla');
@@ -557,7 +559,7 @@ async function reproducir(desde) {
       if (!await evento(s.ev[k], tok)) return;
       marcarCaps(k + 1, s.ev.length);
     }
-    if (!await esperar(2200, tok)) return;
+    if (!await esperar(V.entreEscenas, tok)) return;
   }
   fin = true; playB.textContent = 'Ver de nuevo';
 }
@@ -581,6 +583,14 @@ playB.addEventListener('click', () => {
 $('reini').addEventListener('click', () => { pausa = false; reproducir(0); });
 document.addEventListener('keydown', ev => { if (ev.code === 'Space' && ev.target === document.body) { ev.preventDefault(); playB.click(); } });
 $('arranque').addEventListener('click', () => { pausa = false; reproducir(0); });
+// Como una historia: tocar la pantalla pasa a la parte siguiente; el tercio izquierdo vuelve.
+scr.addEventListener('click', ev => {
+  if (!empezo || ev.target.closest('#arranque')) return;
+  const r = scr.getBoundingClientRect(), atras = ev.clientX - r.left < r.width / 3;
+  const i = atras ? Math.max(0, actual - 1) : actual + 1;
+  if (i >= ESCENAS.length) return;
+  pausa = false; reproducir(i);
+});
 }
 </script>
 <script>
